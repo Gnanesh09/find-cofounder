@@ -22,8 +22,12 @@ export function mail() {
     throw Error("Email delivery is being configured. Please try again later.");
   return nodemailer.createTransport({
     host: process.env.SMTP_HOST || "smtp.gmail.com",
-    port: 465,
-    secure: true,
+    port: Number(process.env.SMTP_PORT || 465),
+    secure: (process.env.SMTP_PORT || "465") === "465",
+    requireTLS: true,
+    connectionTimeout: 10000,
+    greetingTimeout: 10000,
+    socketTimeout: 20000,
     auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASSWORD },
   });
 }
