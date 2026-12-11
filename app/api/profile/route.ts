@@ -4,7 +4,7 @@ import { db, user } from "@/lib/server";
 import { z } from "zod";
 export async function POST(req: NextRequest) {
   try {
-    if (req.headers.get("origin") !== req.nextUrl.origin)
+    if (req.headers.get("origin") !== `${req.nextUrl.protocol}//${req.headers.get("host")}`)
       return NextResponse.json({ error: "Invalid origin" }, { status: 403 });
     const id = await user();
     const profile = z

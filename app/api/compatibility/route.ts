@@ -7,7 +7,7 @@ const resultSchema = z.object({
 });
 export async function POST(req: NextRequest) {
   try {
-    if (req.headers.get("origin") !== req.nextUrl.origin)
+    if (req.headers.get("origin") !== `${req.nextUrl.protocol}//${req.headers.get("host")}`)
       return NextResponse.json({ error: "Invalid origin" }, { status: 403 });
     const id = await user();
     const { target } = z.object({ target: z.uuid() }).parse(await req.json());
